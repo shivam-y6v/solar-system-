@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050713" />
+  <title>ORBIT — Solar System Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">◉</span><span>ORBIT<span class="brand-light"> / EXPLORER</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> INTERACTIVE SPACE EXPERIENCE</div>
+    <button id="soundToggle" class="icon-button" aria-label="Toggle sound" title="Sound effects">♪</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> A JOURNEY THROUGH OUR COSMIC NEIGHBOURHOOD</div>
+      <h1>Explore the <em>Solar System.</em></h1>
+      <p class="hero-copy">Travel across eight planets, discover fascinating worlds, and see our cosmic neighbourhood in 3D.</p>
+    </section>
+    <section class="workspace">
+      <div class="scene-wrap">
+        <div class="scene-top">
+          <div><span class="scene-label">LIVE SIMULATION</span><span class="scene-sub"> · HELIOCENTRIC VIEW</span></div>
+          <div class="scene-actions">
+            <button id="orbitToggle" class="small-button active">Orbit paths <span class="toggle-dot"></span></button>
+            <button id="pauseToggle" class="small-button">Ⅱ Pause</button>
+            <button id="resetView" class="small-button">↺ Reset</button>
+          </div>
+        </div>
+        <div id="solarScene" class="solar-scene">
+          <div class="loading"><div class="loader"></div><span>Preparing the universe…</span></div>
+          <div class="scene-hint">DRAG TO ROTATE <span>·</span> SCROLL TO ZOOM <span>·</span> SELECT A PLANET</div>
+        </div>
+        <div class="scene-bottom">
+          <span><i class="legend-sun"></i> SUN</span><span><i class="legend-planet"></i> PLANETS</span><span><i class="legend-orbit"></i> ORBIT PATHS</span>
+          <span class="scale-note">Illustrative scale · Not to scale</span>
+        </div>
+      </div>
+      <aside class="info-panel">
+        <div class="panel-heading"><span>PLANET DATABASE</span><span class="database-dot">● ONLINE</span></div>
+        <div id="planetInfo" class="planet-info">
+          <div class="planet-number">SOLAR SYSTEM / 00</div>
+          <div class="planet-title-row"><h2 id="planetName">The Sun</h2><span id="planetSymbol" class="planet-symbol">☼</span></div>
+          <p id="planetType" class="planet-type">THE STAR AT THE CENTRE</p>
+          <p id="planetDescription" class="planet-description">Our solar system is centred around the Sun, a star that provides the light and energy that make life on Earth possible. Select a planet to begin exploring.</p>
+          <div class="facts-grid">
+            <div class="fact"><span>DIAMETER</span><strong id="diameter">1.39 million km</strong></div>
+            <div class="fact"><span>DAY LENGTH</span><strong id="dayLength">~25 Earth days</strong></div>
+            <div class="fact"><span>ORBIT PERIOD</span><strong id="orbitPeriod">—</strong></div>
+            <div class="fact"><span>MOONS</span><strong id="moonCount">—</strong></div>
+          </div>
+          <div class="distance-block"><div><span>AVERAGE DISTANCE FROM SUN</span><strong id="distance">—</strong></div><span class="distance-icon">↗</span></div>
+          <div class="panel-footer"><span class="source-mark">i</span> Educational model · Values are approximate</div>
+        </div>
+        <div class="planet-selector"><div class="selector-title">QUICK NAVIGATION</div><div id="planetButtons" class="planet-buttons"></div></div>
+      </aside>
+    </section>
+    <section class="bottom-strip">
+      <div class="strip-item"><span class="strip-icon">✧</span><div><strong>8 PLANETS</strong><small>One stellar family</small></div></div>
+      <div class="strip-item"><span class="strip-icon">◎</span><div><strong>4.6 BILLION YEARS</strong><small>Approximate age</small></div></div>
+      <div class="strip-item"><span class="strip-icon">∞</span><div><strong>COUNTLESS DISCOVERIES</strong><small>Your journey starts here</small></div></div>
+      <div class="strip-controls"><label for="speedRange">SIMULATION SPEED</label><input id="speedRange" type="range" min="0" max="3" step="0.1" value="1"><span id="speedValue">1.0×</span></div>
+    </section>
+  </main>
+  <footer><span>ORBIT / SOLAR SYSTEM EXPLORER</span><span>BUILT FOR CURIOUS MINDS <b>✦</b></span></footer>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
